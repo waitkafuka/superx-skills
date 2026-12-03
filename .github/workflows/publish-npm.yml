@@ -17,12 +17,14 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
 
+      # npm trusted publishing requires npm >= 11.5.1.
+      - name: Install npm with OIDC support
+        run: npm install --global npm@11
+
       - name: Publish packages
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           for pkg in packages/superx-studio packages/aihuihua-studio; do
             name=$(node -p "require('./$pkg/package.json').name")
